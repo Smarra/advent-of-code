@@ -6,18 +6,14 @@ import java.util.ArrayList;
 
 public class P4 implements AocProblem {
 
-    private boolean checkTarget(char[] line, int n) {
-        char[] target = new char[n];
-        for (int i = 0; i < n; i++){
-            target[i] = line[i];
-        }
-
-        for (int i = 0; i < Math.ceilDiv(line.length, n); i++) {
-            for (int j = 0; j < n && n * i + j < line.length; j++) {
-                if (line[n * i + j] != target[j]) {
-                    if (line[n * i + j] != '?' && target[j] == '?') {
-                        target[j] = line[n * i + j];
-                    } else if (!(line[n * i + j] == '?' && target[j] != '?')) {
+    private boolean checkTarget(String line, int n) {
+        char[] l = line.toCharArray();
+        for (int i = 1; i < Math.ceilDiv(l.length, n); i++) {
+            for (int j = 0; j < n && n * i + j < l.length; j++) {
+                if (l[n * i + j] != l[j]) {
+                    if (l[n * i + j] != '?' && l[j] == '?') {
+                        l[j] = l[n * i + j];
+                    } else if (!(l[n * i + j] == '?' && l[j] != '?')) {
                         return false;
                     }
                 }
@@ -27,20 +23,20 @@ public class P4 implements AocProblem {
         return true;
     }
 
-    private long getMinSequence(char[] line) {
-        for (int i = 1; i < line.length; i++) {
+    private long getMinSequence(String line) {
+        for (int i = 1; i < line.length(); i++) {
             if (checkTarget(line, i)) {
                 return i;
             }
         }
-        return line.length;
+        return line.length();
     }
 
     @Override
     public long solvePart1(ArrayList<String> input) {
         long sum = 0;
         for (String line : input) {
-            sum += getMinSequence(line.toCharArray());
+            sum += getMinSequence(line);
         }
         return sum;
     }
@@ -52,7 +48,7 @@ public class P4 implements AocProblem {
         for (String line : input) {
             str.append(line);
         }
-        sum += getMinSequence(str.toString().toCharArray());
+        sum += getMinSequence(str.toString());
         return sum;
     }
 }
