@@ -5,7 +5,7 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-import org.example.aoc2023.*;
+import org.example.aoc2026.*;
 
 public class Main {
     public static void main(String[] args) throws ClassNotFoundException {
@@ -21,7 +21,7 @@ public class Main {
             System.exit(1);
         }
 
-        P20 problem = new P20();
+        P11 problem = new P11();
         long result1 = problem.solvePart1(input);
         System.out.println("Part1: " + result1);
 
